@@ -50,7 +50,10 @@ th,td{padding:9px;text-align:left;border-bottom:1px solid #232b3d}th{color:#8b94
 #modal{display:none;position:fixed;inset:0;background:rgba(4,6,10,.82);z-index:50;overflow:auto;padding:18px}
 .modal-box{max-width:920px;margin:20px auto;background:#10141f;border:1px solid #2a3349;border-radius:16px;padding:20px}
 .modal-box h3{font-size:20px}.close{float:right;background:#232b3d;color:#fff;border:0;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:14px}
-canvas.kline{width:100%;height:380px;display:block;margin-top:12px}
+canvas.kline{width:100%;height:380px;display:block;margin-top:12px;touch-action:none;cursor:grab;background:#0c0f16;border-radius:10px}
+.k-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.k-tools button{background:#232b3d;color:#e8eaf0;border:1px solid #2a3349;border-radius:8px;padding:7px 14px;cursor:pointer;font-size:13px}
+.k-tools span{font-size:12px;color:#8b94a7}
 canvas.equity{width:100%;height:220px;display:block;margin-top:12px}
 .sig-list{font-size:13px;line-height:2;color:#c9d1e0;margin-top:10px}
 .buy{color:#ff4d4f;font-weight:700}.sell{color:#2ecc71;font-weight:700}
@@ -58,7 +61,7 @@ canvas.equity{width:100%;height:220px;display:block;margin-top:12px}
 </style></head><body>
 <header><h1>牛牛<span>量化</span> <span class="badge">专业版 v4</span></h1>
 <p><span class="live-dot"></span><span id="live-status">行情连接中…</span> · 指数与个股价格盘中每30秒自动刷新<br>
-选股数据截至 2026-12-18 收盘 · 生成于 2026-12-19 14:55 · 全市场 5568 只 → 因子池 249 只 · 每交易日 9:00 更新策略并推送</p>
+选股数据截至 2026-12-18 收盘 · 生成于 2026-12-19 15:09 · 全市场 5568 只 → 因子池 249 只 · 每交易日 9:00 更新策略并推送</p>
 <nav><a href="#market">大盘指数</a><a href="#strategies">三套策略</a><a href="#timing">择时仓位</a><a href="#single">个股回测</a><a href="#factors">因子检验</a></nav></header>
 <main>
 <section class="indices" id="market"><div class="idx"><div class="idx-name">上证指数</div>
@@ -228,6 +231,10 @@ canvas.equity{width:100%;height:220px;display:block;margin-top:12px}
 <div id="modal"><div class="modal-box">
 <button class="close" onclick="document.getElementById('modal').style.display='none'">关闭 ✕</button>
 <h3 id="m-title"></h3><p class="meta" id="m-meta"></p>
+<div class="k-tools"><button onclick="zoomKline('m-kline',0.7)">＋ 放大</button>
+<button onclick="zoomKline('m-kline',1.4)">－ 缩小</button>
+<button onclick="resetKline('m-kline')">重置</button>
+<span>滚轮/双指缩放 · 拖动平移 · 移动查看十字线 · 双击重置</span></div>
 <canvas class="kline" id="m-kline" width="880" height="380"></canvas>
 <div class="legend">红涨绿跌 · <span style="color:#e3b959">— MA5</span> <span style="color:#4da3ff">— MA20</span> <span style="color:#b07fe8">— MA60</span> · <span class="buy">▲B 买点</span> <span class="sell">▼S 卖点</span> · 下方为成交量</div>
 <div class="sig-list" id="m-signals"></div>
@@ -250,40 +257,94 @@ function signals(ohlc){ const c=ohlc.map(x=>x[2]); const r=rsiSeries(c,14); cons
     else if(c[i-1]>=p20&&c[i]<m20) sig.push({i,type:'sell',why:'跌破MA20'});
     else if(r[i-1]>70&&r[i]<=70) sig.push({i,type:'sell',why:'RSI超买回落'}); }
   return sig; }
-function drawKline(cv,ohlc,sig){ const ctx=cv.getContext('2d'); const W=cv.width,H=cv.height;
+function drawKline(cv,ohlc,sig,reset){ if(reset||!cv._view) cv._view={end:ohlc.length,count:Math.min(90,ohlc.length),cross:-1};
+  const v=cv._view; v.count=Math.max(20,Math.min(ohlc.length,v.count));
+  v.end=Math.max(v.count,Math.min(ohlc.length,v.end));
+  const start=v.end-v.count, view=ohlc.slice(start,v.end);
+  const ctx=cv.getContext('2d'); const W=cv.width,H=cv.height;
   ctx.clearRect(0,0,W,H); const padL=8,padR=56,padT=14,volH=64,priceH=H-volH-padT-22;
-  const hi=Math.max(...ohlc.map(x=>x[3])),lo=Math.min(...ohlc.map(x=>x[4]));
-  const vmax=Math.max(...ohlc.map(x=>x[5])); const n=ohlc.length;
+  const hi=Math.max(...view.map(x=>x[3])),lo=Math.min(...view.map(x=>x[4]));
+  const vmax=Math.max(...view.map(x=>x[5])); const n=view.length;
   const xw=(W-padL-padR)/n, bw=Math.max(2,xw*0.62);
-  const Y=v=>padT+(hi-v)/(hi-lo)*priceH;
+  const Y=val=>padT+(hi-val)/(hi-lo)*priceH;
   ctx.strokeStyle='#232b3d';ctx.fillStyle='#8b94a7';ctx.font='11px sans-serif';
-  for(let g=0;g<=4;g++){ const v=lo+(hi-lo)*g/4,y=Y(v);
+  for(let g=0;g<=4;g++){ const val=lo+(hi-lo)*g/4,y=Y(val);
     ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W-padR,y);ctx.stroke();
-    ctx.fillText(v.toFixed(2),W-padR+6,y+4); }
+    ctx.fillText(val.toFixed(2),W-padR+6,y+4); }
   const closes=ohlc.map(x=>x[2]);
-  ohlc.forEach((k,i)=>{ const x=padL+xw*i+xw/2,up=k[2]>=k[1];
+  view.forEach((k,vi)=>{ const x=padL+xw*vi+xw/2,up=k[2]>=k[1];
     ctx.strokeStyle=up?'#ff4d4f':'#2ecc71';ctx.fillStyle=ctx.strokeStyle;
     ctx.beginPath();ctx.moveTo(x,Y(k[3]));ctx.lineTo(x,Y(k[4]));ctx.stroke();
     const y1=Y(Math.max(k[1],k[2])),y2=Y(Math.min(k[1],k[2]));
     ctx.fillRect(x-bw/2,y1,bw,Math.max(1.5,y2-y1));
     const vh=k[5]/vmax*(volH-8); ctx.globalAlpha=.55;
     ctx.fillRect(x-bw/2,H-18-vh,bw,vh); ctx.globalAlpha=1; });
-  [[5,'#e3b959'],[20,'#4da3ff'],[60,'#b07fe8']].forEach(([n,col])=>{
+  [[5,'#e3b959'],[20,'#4da3ff'],[60,'#b07fe8']].forEach(([nn,col])=>{
     ctx.strokeStyle=col;ctx.lineWidth=1.4;ctx.beginPath();let started=false;
-    closes.forEach((_,i)=>{ const v=ma(closes,n,i); if(v===null)return;
-      const x=padL+xw*i+xw/2,y=Y(v); started?ctx.lineTo(x,y):ctx.moveTo(x,y); started=true; });
+    for(let vi=0;vi<n;vi++){ const val=ma(closes,nn,start+vi); if(val===null)continue;
+      const x=padL+xw*vi+xw/2,y=Y(val); started?ctx.lineTo(x,y):ctx.moveTo(x,y); started=true; }
     ctx.stroke();ctx.lineWidth=1; });
-  sig.forEach(s=>{ const k=ohlc[s.i],x=padL+xw*s.i+xw/2;
+  sig.forEach(sg=>{ if(sg.i<start||sg.i>=v.end)return; const k=ohlc[sg.i],x=padL+xw*(sg.i-start)+xw/2;
     ctx.font='bold 12px sans-serif';
-    if(s.type==='buy'){ ctx.fillStyle='#ff4d4f';ctx.fillText('▲B',x-9,Y(k[4])+16); }
+    if(sg.type==='buy'){ ctx.fillStyle='#ff4d4f';ctx.fillText('▲B',x-9,Y(k[4])+16); }
     else{ ctx.fillStyle='#2ecc71';ctx.fillText('▼S',x-9,Y(k[3])-8); } });
+  if(v.cross>=start&&v.cross<v.end){ const k=ohlc[v.cross],x=padL+xw*(v.cross-start)+xw/2;
+    ctx.strokeStyle='#e3b959';ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.moveTo(x,padT);ctx.lineTo(x,H-18);ctx.stroke();ctx.setLineDash([]);
+    const pct=((k[2]/k[1]-1)*100).toFixed(2);
+    const txt=k[0]+' 开'+k[1].toFixed(2)+' 收'+k[2].toFixed(2)+' 高'+k[3].toFixed(2)+' 低'+k[4].toFixed(2)+' ('+pct+'%)';
+    ctx.font='12px sans-serif'; const tw=ctx.measureText(txt).width+16;
+    const bx=Math.min(Math.max(padL,x-tw/2),W-padR-tw);
+    ctx.fillStyle='rgba(20,26,40,.95)';ctx.fillRect(bx,padT,tw,24);
+    ctx.strokeStyle='#e3b959';ctx.strokeRect(bx,padT,tw,24);
+    ctx.fillStyle='#e8eaf0';ctx.fillText(txt,bx+8,padT+16); }
   ctx.fillStyle='#8b94a7';ctx.font='11px sans-serif';
-  ctx.fillText(ohlc[0][0],padL,H-4); ctx.fillText(ohlc[n-1][0],W-padR-62,H-4); }
+  ctx.fillText(view[0][0],padL,H-4); ctx.fillText(view[n-1][0],W-padR-62,H-4);
+  cv._data={ohlc,sig}; }
+function bindKline(cv){ if(cv._bound)return; cv._bound=true;
+  const pos=e=>{ const r=cv.getBoundingClientRect();
+    const t=e.touches?e.touches[0]:e;
+    return {x:(t.clientX-r.left)*cv.width/r.width,y:(t.clientY-r.top)*cv.height/r.height}; };
+  const idxAt=x=>{ const v=cv._view; if(!v)return -1;
+    const xw=(cv.width-64)/v.count; return v.end-v.count+Math.floor((x-8)/xw); };
+  let drag=null,pinch=0;
+  cv.addEventListener('wheel',e=>{ e.preventDefault(); const v=cv._view; if(!v)return;
+    const f=e.deltaY<0?0.82:1.22; v.count=Math.round(v.count*f);
+    drawKline(cv,cv._data.ohlc,cv._data.sig); },{passive:false});
+  cv.addEventListener('mousedown',e=>{ drag={x:pos(e).x,end:cv._view.end,moved:false}; });
+  cv.addEventListener('mousemove',e=>{ const p=pos(e); const v=cv._view; if(!v)return;
+    if(drag){ const xw=(cv.width-64)/v.count; const shift=Math.round((drag.x-p.x)/xw);
+      if(Math.abs(shift)>0){ drag.moved=true; v.end=drag.end+shift;
+        drawKline(cv,cv._data.ohlc,cv._data.sig); } }
+    else{ v.cross=idxAt(p.x); drawKline(cv,cv._data.ohlc,cv._data.sig); } });
+  cv.addEventListener('mouseup',()=>{ drag=null; });
+  cv.addEventListener('mouseleave',()=>{ drag=null; if(cv._view){cv._view.cross=-1;
+    drawKline(cv,cv._data.ohlc,cv._data.sig);} });
+  cv.addEventListener('touchstart',e=>{ if(e.touches.length===2){
+      pinch=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,
+                       e.touches[0].clientY-e.touches[1].clientY); }
+    else drag={x:pos(e).x,end:cv._view.end,moved:false}; },{passive:true});
+  cv.addEventListener('touchmove',e=>{ const v=cv._view; if(!v)return;
+    if(e.touches.length===2&&pinch){ e.preventDefault();
+      const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,
+                         e.touches[0].clientY-e.touches[1].clientY);
+      v.count=Math.round(v.count*pinch/Math.max(d,1)); pinch=d;
+      drawKline(cv,cv._data.ohlc,cv._data.sig); }
+    else if(drag){ const xw=(cv.width-64)/v.count;
+      v.end=drag.end+Math.round((drag.x-pos(e).x)/xw);
+      v.cross=idxAt(pos(e).x);
+      drawKline(cv,cv._data.ohlc,cv._data.sig); } },{passive:false});
+  cv.addEventListener('touchend',()=>{ drag=null;pinch=0; });
+  cv.addEventListener('dblclick',()=>{ drawKline(cv,cv._data.ohlc,cv._data.sig,true); }); }
+function zoomKline(id,f){ const cv=document.getElementById(id); if(!cv||!cv._view)return;
+  cv._view.count=Math.round(cv._view.count*f); drawKline(cv,cv._data.ohlc,cv._data.sig); }
+function resetKline(id){ const cv=document.getElementById(id); if(!cv||!cv._data)return;
+  drawKline(cv,cv._data.ohlc,cv._data.sig,true); }
 function openStock(code){ const p=PICKS[code]; if(!p)return;
   document.getElementById('m-title').textContent=p.name+' '+p.code;
   document.getElementById('m-meta').textContent=p.strategy+' · 策略分 '+p.score+' · '+p.reasons.join(' · ')+' · 风控参考 ¥'+p.stop_ref;
   const sig=signals(p.ohlc);
-  drawKline(document.getElementById('m-kline'),p.ohlc,sig);
+  const mk=document.getElementById('m-kline'); bindKline(mk); drawKline(mk,p.ohlc,sig,true);
   const last=sig.slice(-8).reverse();
   document.getElementById('m-signals').innerHTML='<b>最近买卖点信号</b><br>'+last.map(s=>
     p.ohlc[s.i][0]+' <span class="'+s.type+'">'+(s.type==='buy'?'▲ 买点':'▼ 卖点')+'</span> ¥'+p.ohlc[s.i][2].toFixed(2)+' · '+s.why).join('<br>');
@@ -350,7 +411,7 @@ function renderSingle(code,strat,resp){ const box=document.getElementById('bt-re
   const wins=trades.filter(t=>t.ret>0).length;
   const names={ma:'双均线 MA5/MA20',breakout:'20日突破',rsi:'RSI均值回归',mom:'20日动量'};
   box.innerHTML='<h4>'+code+' · '+names[strat]+' <small>'+ohlc[25][0]+' 至 '+ohlc[ohlc.length-1][0]+'</small></h4>'+
-    '<canvas class="kline" id="bt-kline" width="880" height="380"></canvas>'+
+    '<div class="k-tools"><button onclick="zoomKline(this.dataset.t,0.7)" data-t="bt-kline">＋ 放大</button><button onclick="zoomKline(this.dataset.t,1.4)" data-t="bt-kline">－ 缩小</button><button onclick="resetKline(this.dataset.t)" data-t="bt-kline">重置</button><span>滚轮/双指缩放 · 拖动平移</span></div><canvas class="kline" id="bt-kline" width="880" height="380"></canvas>'+
     '<div class="legend"><span class="buy">▲B 买入</span> <span class="sell">▼S 卖出</span></div>'+
     '<canvas class="equity" id="bt-eq" width="880" height="220"></canvas>'+
     '<div class="bt-grid">'+
@@ -361,8 +422,7 @@ function renderSingle(code,strat,resp){ const box=document.getElementById('bt-re
     '<div><b>'+(trades.length?Math.round(wins/trades.length*100):0)+'%</b><span>胜率</span></div></div>'+
     '<div class="sig-list"><b>交易明细</b><br>'+(trades.slice(-10).reverse().map(t=>
       t.in+' 卖出 <span class="'+(t.ret>=0?'buy':'sell')+'">'+(t.ret*100).toFixed(1)+'%</span>').join('<br>')||'无完整交易')+'</div>';
-  drawKline(document.getElementById('bt-kline'),ohlc.slice(-160),
-    sig.filter(s=>s.i>=ohlc.length-160).map(s=>({i:s.i-(ohlc.length-160),type:s.type,why:s.why})));
+  const bk=document.getElementById('bt-kline'); bindKline(bk); drawKline(bk,ohlc,sig,true);
   const cv=document.getElementById('bt-eq'),ctx=cv.getContext('2d');
   const lo=Math.min(...eq),hi=Math.max(...eq);
   ctx.strokeStyle='#e3b959';ctx.lineWidth=2;ctx.beginPath();
