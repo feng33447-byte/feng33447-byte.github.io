@@ -1,43 +1,48 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>锋哥 × 豆奶</title>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>锋哥量化 · A股每日两只</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0b0b0f;color:#f2ead8;min-height:100vh}
-  .hero{padding:72px 24px 48px;text-align:center;background:radial-gradient(ellipse at top,#2a2113 0%,#0b0b0f 65%)}
-  .hero h1{font-size:42px;letter-spacing:2px;color:#e8c87a}
-  .hero p{margin-top:14px;color:#b8ad94;font-size:16px;line-height:1.7}
-  .cards{max-width:880px;margin:0 auto;padding:24px;display:grid;gap:18px}
-  .card{background:#16161d;border:1px solid #2c2c38;border-radius:16px;padding:26px}
-  .card h2{font-size:20px;color:#e8c87a;margin-bottom:10px}
-  .card p{color:#c9c0aa;line-height:1.8;font-size:15px}
-  .btn{display:inline-block;margin-top:16px;padding:10px 22px;border-radius:999px;background:#e8c87a;color:#171307;text-decoration:none;font-weight:600;font-size:15px}
-  footer{text-align:center;padding:36px 24px;color:#6f6a5c;font-size:13px}
-</style>
-</head>
-<body>
-  <section class="hero">
-    <h1>锋哥 × 豆奶</h1>
-    <p>把想法做成成品。<br>视频、工具、客户回复，这里慢慢添。</p>
-  </section>
-  <main class="cards">
-    <section class="card">
-      <h2>微信客户回复助手</h2>
-      <p>粘贴客户消息，生成三版回复草稿，挑一版复制到微信发送。询价、砍价、催发货、售后，都能帮你把话说得体。</p>
-      <a class="btn" href="https://muse.ai/s/wei-xin-ke-hu-hui-fu-zhu-shou-4ac01ea8-rr7avxhdxnapxt/6rr_StPr1wS9kRl9OgMK-pg6X8JFN0tQnGHt8_-ucWM">打开回复助手</a>
-    </section>
-    <section class="card">
-      <h2>影像作品</h2>
-      <p>《后来，我们没有后来》爱情短片、90年代仓库派对、城市宣传片……作品陆续更新中。</p>
-    </section>
-    <section class="card">
-      <h2>联系锋哥</h2>
-      <p>有业务咨询或合作想法，欢迎通过微信联系。</p>
-    </section>
-  </main>
-  <footer>feng33447-byte.github.io · 锋哥 × 豆奶</footer>
-</body>
-</html>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1a1d24}
+header{background:#10131a;color:#fff;padding:28px 20px}header h1{font-size:24px}header p{color:#9aa3b2;margin-top:6px;font-size:13px}
+main{max-width:960px;margin:0 auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:#fff;border-radius:14px;padding:20px;position:relative;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.rank{position:absolute;top:16px;right:18px;font-size:22px;font-weight:700;color:#c8a24a}
+.card h2{font-size:20px}.card h2 small{color:#8a919e;font-size:13px;font-weight:400}
+.price{font-size:26px;font-weight:700;margin:8px 0}.price span{font-size:15px}
+.up{color:#d92d20}.down{color:#079455}.spark{width:100%;height:48px}
+.score{margin:6px 0;color:#555}.score b{color:#c8a24a;font-size:20px}
+.reasons{font-size:14px;line-height:1.6;margin-bottom:10px}
+.bar{display:flex;align-items:center;gap:8px;font-size:12px;color:#666;margin:4px 0}
+.bar span{width:42px}.bar b{width:26px;text-align:right}
+.track{flex:1;height:6px;background:#eceef2;border-radius:3px}.fill{height:100%;background:#c8a24a;border-radius:3px}
+.meta{font-size:12px;color:#8a919e;line-height:1.7;margin-top:10px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;margin-top:16px;font-size:13px}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #f0f1f4}th{color:#8a919e;font-weight:500}
+.method,.disc{background:#fff;border-radius:14px;padding:18px;margin-top:16px;font-size:13px;line-height:1.9;color:#444}
+.method h3{font-size:15px;color:#1a1d24}.disc{color:#98a0ad;font-size:12px}
+</style></head><body>
+<header><h1>锋哥量化 · A股每日两只</h1><p>数据截至 2026-12-18 收盘 · 生成于 2026-12-19 14:26 · 全市场 5568 只(取成交额前1500) → 因子池 249 只</p></header>
+<main><div class="grid"><section class="card">
+        <div class="rank">#1</div>
+        <h2>中创智领 <small>601717</small></h2>
+        <div class="price">¥16.08 <span class="up">+1.84%</span></div>
+        <svg viewBox="0 0 260 48" class="spark"><polyline points="0,35 4,36 9,37 13,38 18,40 22,43 26,44 31,40 35,40 40,36 44,35 48,37 53,36 57,39 62,38 66,36 71,36 75,38 79,40 84,37 88,37 93,37 97,35 101,36 106,29 110,25 115,21 119,19 123,21 128,22 132,20 137,21 141,20 145,21 150,21 154,16 159,14 163,12 167,11 172,12 176,14 181,18 185,18 189,19 194,17 198,16 203,16 207,18 212,18 216,18 220,17 225,16 229,13 234,9 238,9 242,4 247,4 251,5 256,16 260,13" fill="none" stroke="#d92d20" stroke-width="2"/></svg>
+        <div class="score">综合分 <b>80.9</b></div>
+        <p class="reasons">动量强(60日+14.0%) · 多头排列(价>MA20>MA60) · 估值低(PE 6.6/PB 1.11) · ROE 16.9%</p>
+        <div class="bar"><span>动量</span><div class="track"><div class="fill" style="width:84%"></div></div><b>84</b></div><div class="bar"><span>趋势</span><div class="track"><div class="fill" style="width:84%"></div></div><b>84</b></div><div class="bar"><span>价值</span><div class="track"><div class="fill" style="width:94%"></div></div><b>94</b></div><div class="bar"><span>质量</span><div class="track"><div class="fill" style="width:75%"></div></div><b>75</b></div><div class="bar"><span>低波</span><div class="track"><div class="fill" style="width:75%"></div></div><b>75</b></div><div class="bar"><span>流动性</span><div class="track"><div class="fill" style="width:60%"></div></div><b>60</b></div>
+        <p class="meta">PE 6.6 · PB 1.11 · ROE 16.9% · 换手 1.6% · RSI 55<br>风控参考: 跌破 ¥14.79(MA20/−8%取低)考虑止损</p>
+        </section><section class="card">
+        <div class="rank">#2</div>
+        <h2>泸州老窖 <small>000568</small></h2>
+        <div class="price">¥87.50 <span class="down">-0.10%</span></div>
+        <svg viewBox="0 0 260 48" class="spark"><polyline points="0,38 4,37 9,38 13,37 18,40 22,41 26,42 31,37 35,36 40,38 44,38 48,40 53,40 57,38 62,38 66,36 71,39 75,42 79,44 84,41 88,37 93,39 97,42 101,41 106,29 110,25 115,23 119,26 123,22 128,22 132,24 137,24 141,29 145,30 150,25 154,24 159,21 163,22 167,21 172,25 176,25 181,26 185,25 189,28 194,27 198,26 203,26 207,21 212,21 216,16 220,11 225,11 229,11 234,4 238,7 242,4 247,7 251,11 256,12 260,12" fill="none" stroke="#d92d20" stroke-width="2"/></svg>
+        <div class="score">综合分 <b>80.0</b></div>
+        <p class="reasons">动量强(60日+21.2%) · 多头排列(价>MA20>MA60) · ROE 23.0% · 波动低(年化30%)</p>
+        <div class="bar"><span>动量</span><div class="track"><div class="fill" style="width:91%"></div></div><b>91</b></div><div class="bar"><span>趋势</span><div class="track"><div class="fill" style="width:91%"></div></div><b>91</b></div><div class="bar"><span>价值</span><div class="track"><div class="fill" style="width:63%"></div></div><b>63</b></div><div class="bar"><span>质量</span><div class="track"><div class="fill" style="width:91%"></div></div><b>91</b></div><div class="bar"><span>低波</span><div class="track"><div class="fill" style="width:78%"></div></div><b>78</b></div><div class="bar"><span>流动性</span><div class="track"><div class="fill" style="width:55%"></div></div><b>55</b></div>
+        <p class="meta">PE 11.9 · PB 2.74 · ROE 23.0% · 换手 0.6% · RSI 70<br>风控参考: 跌破 ¥80.50(MA20/−8%取低)考虑止损</p>
+        </section></div>
+<table><tr><th>#</th><th>名称</th><th>代码</th><th>价格</th><th>涨跌</th><th>综合分</th><th>PE</th><th>ROE</th><th>60日动量</th></tr><tr><td>1</td><td>中创智领</td><td>601717</td><td>¥16.08</td><td class='up'>+1.84%</td><td>80.9</td><td>6.6</td><td>16.9%</td><td>+14.0%</td></tr><tr><td>2</td><td>泸州老窖</td><td>000568</td><td>¥87.50</td><td class='down'>-0.10%</td><td>80.0</td><td>11.9</td><td>23.0%</td><td>+21.2%</td></tr><tr><td>3</td><td>山西汾酒</td><td>600809</td><td>¥149.00</td><td class='up'>+1.72%</td><td>76.5</td><td>14.8</td><td>30.6%</td><td>+33.3%</td></tr><tr><td>4</td><td>伊利股份</td><td>600887</td><td>¥33.90</td><td class='up'>+1.56%</td><td>76.4</td><td>18.5</td><td>20.4%</td><td>+30.7%</td></tr><tr><td>5</td><td>江苏银行</td><td>600919</td><td>¥13.40</td><td class='down'>-0.74%</td><td>75.0</td><td>7.6</td><td>11.5%</td><td>+8.6%</td></tr><tr><td>6</td><td>宇通客车</td><td>600066</td><td>¥32.05</td><td class='up'>+1.39%</td><td>73.8</td><td>12.8</td><td>38.9%</td><td>+18.7%</td></tr><tr><td>7</td><td>苏 泊 尔</td><td>002032</td><td>¥58.11</td><td class='up'>+3.79%</td><td>73.6</td><td>22.1</td><td>38.5%</td><td>+44.9%</td></tr><tr><td>8</td><td>羚锐制药</td><td>600285</td><td>¥26.57</td><td class='up'>+0.57%</td><td>72.9</td><td>19.8</td><td>22.0%</td><td>+35.8%</td></tr><tr><td>9</td><td>华润三九</td><td>000999</td><td>¥27.54</td><td class='up'>+1.66%</td><td>72.7</td><td>13.4</td><td>15.2%</td><td>+10.7%</td></tr><tr><td>10</td><td>江苏金租</td><td>600901</td><td>¥7.92</td><td class='down'>-0.88%</td><td>72.5</td><td>14.1</td><td>12.1%</td><td>+17.0%</td></tr></table>
+<section class="method"><h3>选股方法(透明因子模型)</h3>
+<p>思路参考幻方量化的多因子框架(量价因子 + 基本面因子)与美国 AQR 的价值/动量/质量/低波因子,文艺复兴式的全市场统计筛选。先剔除 ST、涨跌停、低流动性与高估值个股,再对入围股票按六大因子打分:动量25% · 价值20% · 趋势15% · 质量(ROE)15% · 低波15% · 流动性10%;RSI&gt;80、短期涨幅过大或跌破 MA60 会扣分。每个交易日 9:00 更新,取综合分前两名。因子分是全市场百分位(0–100)。</p></section>
+<section class="disc">风险提示:本页为量化模型研究展示,因子模型不保证收益,历史因子表现不代表未来。内容不构成投资建议,不构成任何证券买卖推荐。股市有风险,决策请独立判断、控制仓位。</section>
+</main></body></html>
