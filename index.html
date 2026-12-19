@@ -664,21 +664,4 @@ function renderSingle(code,strat,resp){ const box=document.getElementById('bt-re
   ctx.fillStyle='#8b94a7';ctx.font='11px sans-serif';
   ctx.fillText('净值 '+hi.toFixed(2),cv.width-62,22); ctx.fillText(lo.toFixed(2),cv.width-62,cv.height-14); }
 </script>
-<div id="nn-gate" style="display:none;position:fixed;inset:0;background:rgba(5,8,16,.92);z-index:999;align-items:center;justify-content:center;padding:20px">
-<div style="background:#101728;border:1px solid #d4af37;border-radius:16px;padding:28px;max-width:360px;width:100%;text-align:center;color:#e8e4d8">
-<div style="font-size:22px;font-weight:700">牛牛<span style="color:#d4af37">量化</span></div>
-<p style="color:#9aa3b5;font-size:13px;line-height:1.7">量化数据分析工具 · 会员专属<br>输入邀请码解锁三策略选股</p>
-<input id="nn-code" placeholder="输入邀请码 NN-XXXXXX" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #2a3550;background:#0b1120;color:#fff;text-align:center;font-size:15px;text-transform:uppercase">
-<button onclick="nnUnlock()" style="width:100%;margin-top:12px;padding:12px;border:0;border-radius:10px;background:#d4af37;color:#111;font-weight:700;font-size:15px">解锁</button>
-<p id="nn-err" style="color:#e5484d;font-size:12px;min-height:16px"></p>
-<p style="color:#5b6579;font-size:11px;line-height:1.6">没有邀请码？联系锋哥开通会员<br>本工具为数据研究展示，不构成投资建议</p>
-</div></div>
-<script>
-var NN_CODES=["NN-V4ZSTY", "NN-5HRQUV", "NN-D8G4JQ", "NN-08MER1", "NN-5QZ43P", "NN-7ZGOLC", "NN-CWLU3V", "NN-M6ATC5", "NN-4WXCBH", "NN-RONEJJ", "NN-XTW8OZ", "NN-B2N8SH", "NN-NGXVWW", "NN-EBFXWV", "NN-VCV3CQ", "NN-5T9ZZH", "NN-M186M0", "NN-YHTM33", "NN-CNRGWW", "NN-HWUVFS", "NN-ILT2VD", "NN-XPAVUU", "NN-8USQFD", "NN-697TPF", "NN-4NTKIV", "NN-FBIZY2", "NN-YLZXBB", "NN-3F7JJL", "NN-P8V2KU", "NN-OQH87J"];
-function nnUnlock(){var v=document.getElementById('nn-code').value.trim().toUpperCase();
-if(NN_CODES.indexOf(v)>=0){localStorage.setItem('nn-code',v);document.getElementById('nn-gate').style.display='none';}
-else{document.getElementById('nn-err').textContent='邀请码不对，检查一下再输';}}
-(function(){var c=localStorage.getItem('nn-code');
-if(!c||NN_CODES.indexOf(c)<0){document.getElementById('nn-gate').style.display='flex';}})();
-</script>
 </body></html>
