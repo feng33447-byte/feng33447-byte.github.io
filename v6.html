@@ -80,7 +80,7 @@ input[type=range]{accent-color:var(--gold);width:130px;vertical-align:middle}
 <div id="main">
 <div class="topbar">
 <div class="st">市场状态 <b id="mktState">—</b> · 数据日期 <b>2026-12-18</b>（上一交易日收盘）<br>
-本期生成 2026-12-20 14:23 · 每交易日 9:00 推送 · <span id="liveInfo">盘中每30秒刷新指数与精选价</span></div>
+本期生成 2026-12-21 08:57 · 每交易日 9:00 推送 · <span id="liveInfo">盘中每30秒刷新指数与精选价</span></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
 <button class="pill on" id="modeReal" onclick="setMode('real')">真实行情</button>
 <button class="pill" id="modeSim" onclick="setMode('sim')">模拟演示</button>
@@ -93,7 +93,7 @@ input[type=range]{accent-color:var(--gold);width:130px;vertical-align:middle}
 </div>
 <div id="modal"><div class="box" id="modalBox"></div></div>
 <div id="toast"></div>
-<script src="data.js?v=202612201423"></script>
+<script src="data.js?v=202612210857"></script>
 <script>
 var MODE='real', charts={}, simTimer=null;
 var $=function(id){return document.getElementById(id)};
@@ -410,7 +410,7 @@ tooltip:{trigger:'axis'},xAxis:{type:'category',data:curve.map(function(_,i){ret
 yAxis:{scale:true,axisLabel:{color:'#98a2ba'}},series:[{name:'策略净值',type:'line',data:curve,showSymbol:false,smooth:true,lineStyle:{color:'#d4af37'}}]});
 },function(){$('btBox').innerHTML='<p class="org">拉取失败：请检查代码或稍后重试。</p>'})}
 </script>
-<script src="short.js?v=202612201423"></script>
+<script src="short.js?v=202612210857"></script>
 <script>
 function tradingNow(){var n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();
 return d>=1&&d<=5&&((m>=570&&m<=690)||(m>=780&&m<=900))}
