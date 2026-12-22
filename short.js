@@ -1,7 +1,7 @@
 var SH=D.short||{plans:[],results:{},weights:{},ic:{},calib:{},params:{}};
 function stTag(s){var c=s.indexOf('禁止')>=0?'org':(s.indexOf('有效')>=0?'up':(s.indexOf('暂不')>=0?'mut':'gold'));return '<span class="tag '+c+'">'+s+'</span>'}
 function planRows(){if(!SH.plans.length)return '<tr><td colspan="9" class="mut">今日无符合短线条件的股票，允许空仓，不强行推荐。</td></tr>';
-return SH.plans.map(function(p){return '<tr class="row" onclick="openPlan(\''+p.code+'\')"><td><b>'+esc(p.name)+'</b><br><small class="mut">'+p.code+' · '+esc(p.sector)+'</small></td><td class="gold"><b>'+p.score+'</b></td><td>¥<span data-live-price="'+p.code+'">'+fmt(p.price)+'</span><br><small class="'+cls(p.pct)+'">'+sgn(p.pct)+'%</small></td><td>¥'+fmt(p.zone[0])+'~'+fmt(p.zone[1])+'<br><small class="mut">最佳 ¥'+fmt(p.best_buy)+'</small></td><td class="up">¥'+fmt(p.tp1)+'<br><small>第二 ¥'+fmt(p.tp2)+'</small></td><td class="dn">¥'+fmt(p.stop)+'</td><td>2-3日</td><td>'+esc(p.type)+'</td><td>'+stTag(p.status)+'</td></tr>'}).join('')}
+return SH.plans.map(function(p){return '<tr class="row" onclick="openPlan(\''+p.code+'\')"><td><b>'+esc(p.name)+'</b><br><small class="mut">'+p.code+' · '+esc(p.sector)+'</small></td><td class="gold"><b>'+p.score+'</b></td><td>¥<span data-live-price="'+p.code+'">'+fmt(p.price)+'</span><br><small class="'+cls(p.pct)+'" data-live-pct="'+p.code+'">'+sgn(p.pct)+'%</small></td><td>¥'+fmt(p.zone[0])+'~'+fmt(p.zone[1])+'<br><small class="mut">最佳 ¥'+fmt(p.best_buy)+'</small></td><td class="up">¥'+fmt(p.tp1)+'<br><small>第二 ¥'+fmt(p.tp2)+'</small></td><td class="dn">¥'+fmt(p.stop)+'</td><td>2-3日</td><td>'+esc(p.type)+'</td><td>'+stTag(p.status)+'<br><small class="mut" data-live-status="'+p.code+'"></small></td></tr>'}).join('')}
 function todayStrategyHtml(){var e=(SH.results.E||{})['标准']||{};
 return '<h2 class="sec">今日<span>交易策略</span> <small>2-3日超短线 · 价格为模型参考区间，非保证成交价 · 点行看详情</small></h2>'
 +'<div class="card" style="overflow-x:auto"><table><thead><tr><th>股票</th><th>综合评分</th><th>当前价格</th><th>建议买入区间</th><th>止盈价格</th><th>止损价格</th><th>持股周期</th><th>信号类型</th><th>信号状态</th></tr></thead><tbody>'+planRows()+'</tbody></table>'
@@ -85,6 +85,6 @@ return '<tr><td><b>'+esc(x.name)+'</b><br><small class="mut">'+x.code+'</small><
 +'<td><span class="up">¥'+fmt(x.tp)+'</span> / <span class="dn">¥'+fmt(x.sl)+'</span></td>'
 +'<td class="'+(risk.indexOf('高')===0?'org':'')+'">'+risk+'</td><td>'+addTradeDays(x.date,2)+'</td>'
 +'<td>'+(x.sold?'<span class="mut">已卖出</span>':'<button class="btn2" onclick="sellHold('+i+')">标记卖出</button>')+' <button class="btn2" onclick="delHold('+i+')">删除</button></td></tr>'}).join('')
-+'</tbody></table></div><p class="note">现价为盘中30秒刷新价（休市为收盘价）；T+1当日买入不能卖出，止损触发无法成交时继续跟踪。</p>'}
++'</tbody></table></div><p class="note">现价为盘中5秒刷新价（新浪延迟行情）（休市为收盘价）；T+1当日买入不能卖出，止损触发无法成交时继续跟踪。</p>'}
 function sellHold(i){var h=holdList();h[i].sold=true;h[i].soldDate=localToday();saveHold(h);renderHold()}
 function delHold(i){var h=holdList();h.splice(i,1);saveHold(h);renderHold()}
