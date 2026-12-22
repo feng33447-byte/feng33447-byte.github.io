@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>黑牛量化 BLACK BULL QUANT · 终端版 v8.1 · 短线交易系统</title>
+<title>黑牛量化 BLACK BULL QUANT · 终端版 v8.2 · 实时行情</title>
 <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
 <style>
 :root{--bg:#07090f;--card:#11162a;--card2:#161d36;--line:#232c47;--gold:#d4af37;--txt:#e9e5d8;--mut:#98a2ba;--up:#e5484d;--dn:#2fbf71;--org:#ff8c42}
@@ -70,7 +70,7 @@ input[type=range]{accent-color:var(--gold);width:130px;vertical-align:middle}
 <aside id="side">
 <div class="brand"><img src="data:image/jpeg;base64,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" alt="黑牛量化"><div><b>黑牛<span>量化</span></b><small>BLACK BULL QUANT</small></div></div>
 <div class="slogan">让数据说话，让策略先行</div>
-<span class="badge">终端版 v8.1 · 短线交易系统 · BLACK BULL QUANT</span>
+<span class="badge">终端版 v8.2 · 实时行情 · BLACK BULL QUANT</span>
 <nav class="nav" id="nav"></nav>
 <div style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px">
 <div class="mini">● 实时行情 <span id="sideState">—</span></div>
@@ -79,8 +79,8 @@ input[type=range]{accent-color:var(--gold);width:130px;vertical-align:middle}
 </aside>
 <div id="main">
 <div class="topbar">
-<div class="st">市场状态 <b id="mktState">—</b> · 数据日期 <b>2026-12-18</b>（上一交易日收盘）<br>
-本期生成 2026-12-21 08:57 · 每交易日 9:00 推送 · <span id="liveInfo">盘中每30秒刷新指数与精选价</span></div>
+<div class="st">市场状态 <b id="mktState">—</b> · 数据日期 <b>2026-12-22</b>（上一交易日收盘）<br>
+本期生成 2026-12-22 18:53 · 每交易日 9:00 推送 · <span id="liveInfo">盘中每5秒刷新实时价（新浪延迟行情）</span></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
 <button class="pill on" id="modeReal" onclick="setMode('real')">真实行情</button>
 <button class="pill" id="modeSim" onclick="setMode('sim')">模拟演示</button>
@@ -93,7 +93,7 @@ input[type=range]{accent-color:var(--gold);width:130px;vertical-align:middle}
 </div>
 <div id="modal"><div class="box" id="modalBox"></div></div>
 <div id="toast"></div>
-<script src="data.js?v=202612210857"></script>
+<script src="data.js?v=202612221853"></script>
 <script>
 var MODE='real', charts={}, simTimer=null;
 var $=function(id){return document.getElementById(id)};
@@ -117,7 +117,7 @@ function idxCard(i){return '<div class="card idx"><div class="nm">'+i.name+'</di
 function pickCard(p){var f=p.factors||{};
 var bars=Object.keys(f).map(function(k){return '<div class="fbar"><span style="width:44px">'+k+'</span><div class="tr"><div class="fl" style="width:'+f[k]+'%"></div></div><span>'+Math.round(f[k])+'</span></div>'}).join('');
 return '<div class="card pick" onclick="openStock(\''+p.code+'\')"><div class="hd"><span class="nm">'+esc(p.name)+' <small class="mut">'+p.code+'</small></span><span class="score">'+p.score+'</span></div>'
-+'<div class="'+cls(p.pct)+'" style="font-size:18px;font-weight:700">¥<span data-live-price="'+p.code+'">'+fmt(p.price)+'</span> '+sgn(p.pct)+'%</div>'
++'<div class="'+cls(p.pct)+'" style="font-size:18px;font-weight:700">¥<span data-live-price="'+p.code+'">'+fmt(p.price)+'</span> <span data-live-pct="'+p.code+'">'+sgn(p.pct)+'%</span></div>'
 +'<div class="mut" style="font-size:12px;margin:4px 0">'+esc(p.strat||'')+' · '+esc(p.sector||'')+' · PE '+fmt(p.pe,1)+' · ROE≈'+fmt(p.roe,1)+'% · 换手 '+fmt(p.turn)+'% · RSI '+fmt(p.rsi,0)+'</div>'
 +bars+'<p class="note">'+esc((p.reasons||[]).join('；'))+'<br>风控参考 ¥'+fmt(p.stop_ref)+' · 建议占比 '+(p.suggest_weight||50)+'% · 点开看K线与买卖点</p></div>'}
 function poolTable(rows,id){return '<div style="overflow-x:auto"><table id="'+id+'"><thead><tr>'
@@ -410,10 +410,18 @@ tooltip:{trigger:'axis'},xAxis:{type:'category',data:curve.map(function(_,i){ret
 yAxis:{scale:true,axisLabel:{color:'#98a2ba'}},series:[{name:'策略净值',type:'line',data:curve,showSymbol:false,smooth:true,lineStyle:{color:'#d4af37'}}]});
 },function(){$('btBox').innerHTML='<p class="org">拉取失败：请检查代码或稍后重试。</p>'})}
 </script>
-<script src="short.js?v=202612210857"></script>
+<script src="short.js?v=202612221853"></script>
 <script>
 function tradingNow(){var n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();
 return d>=1&&d<=5&&((m>=570&&m<=690)||(m>=780&&m<=900))}
+function marketPhase(){var n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();
+if(d<1||d>5)return'closed';if(m>=570&&m<=690||m>=780&&m<=900)return'trading';
+if(m>690&&m<780)return'lunch';if(m>=540&&m<570)return'pre';return'closed'}
+var lastLiveAt=0;
+function liveStatus(p,cur){if(cur>=p.tp1)return'实时：已达止盈1 ¥'+fmt(p.tp1)+'·不追';
+if(cur<=p.stop)return'实时：已破止损 ¥'+fmt(p.stop)+'·信号失效';
+if(cur>=p.zone[0]&&cur<=p.zone[1])return'实时：在买入区内';
+if(cur>p.zone[1])return'实时：高于买入区·等回踩';return'实时：跌破买入区·谨慎'}
 function setMode(m){MODE=m;$('modeReal').classList.toggle('on',m==='real');$('modeSim').classList.toggle('on',m==='sim');
 $('simWarn').style.display=m==='sim'?'block':'none';
 if(simTimer){clearInterval(simTimer);simTimer=null}
@@ -433,16 +441,21 @@ document.querySelectorAll('[data-live-idx="'+name+'"]').forEach(function(el){el.
 document.querySelectorAll('[data-live-idxpct="'+name+'"]').forEach(function(el){el.textContent=sgn(+a[3])+'%';el.className=cls(+a[3])})}}});
 allPicks.forEach(function(p){var sym=(/^[69]/.test(p.code)?'sh':'sz')+p.code;var v=window['hq_str_'+sym];
 if(v){var a=v.split(',');if(a.length>3&&+a[3]>0){ok++;
-window.LIVE[p.code]=+a[3];document.querySelectorAll('[data-live-price="'+p.code+'"]').forEach(function(el){el.textContent=fmt(+a[3])})}}});
+window.LIVE[p.code]=+a[3];document.querySelectorAll('[data-live-price="'+p.code+'"]').forEach(function(el){el.textContent=fmt(+a[3])});
+document.querySelectorAll('[data-live-pct="'+p.code+'"]').forEach(function(el){var pc=(+a[3]/+a[2]-1)*100;el.textContent=sgn(pc)+'%';el.className=cls(pc)})}}});
 extra.forEach(function(code){var sym=(/^[69]/.test(code)?'sh':'sz')+code;var v=window['hq_str_'+sym];
 if(v){var a=v.split(',');if(a.length>3&&+a[3]>0){window.LIVE[code]=+a[3];
-document.querySelectorAll('[data-live-price="'+code+'"]').forEach(function(el){el.textContent=fmt(+a[3])})}}});renderHold();
+document.querySelectorAll('[data-live-price="'+code+'"]').forEach(function(el){el.textContent=fmt(+a[3])});
+document.querySelectorAll('[data-live-pct="'+code+'"]').forEach(function(el){var pc=(+a[3]/+a[2]-1)*100;el.textContent=sgn(pc)+'%';el.className=cls(pc)})}}});
+(SH.plans||[]).forEach(function(pl){var cur=window.LIVE[pl.code];if(cur)document.querySelectorAll('[data-live-status="'+pl.code+'"]').forEach(function(el){el.textContent=liveStatus(pl,cur)})});
+renderHold();lastLiveAt=Date.now();
 var now=new Date().toLocaleTimeString('zh-CN',{hour12:false});
-$('mktState').textContent=tradingNow()?'盘中交易':'休市';
-$('liveInfo').textContent=!tradingNow()?('休市 · 显示'+D.trade_date+'收盘价 · 每交易日9:00更新选股/回测'):(ok?('实时价更新于 '+now+'（新浪延迟行情）· 选股/回测每交易日9:00更新'):'实时价拉取失败，显示'+D.trade_date+'收盘价');
-if(manual)toast(!tradingNow()?'当前休市，显示'+D.trade_date+'收盘价':(ok?'数据已刷新（'+now+'）':'刷新失败：行情源暂不可用，仍显示收盘数据'));
+var ph=marketPhase();
+$('mktState').textContent=ph==='trading'?'盘中交易·实时刷新中':ph==='lunch'?'午间休市':ph==='pre'?'盘前':'休市';
+$('liveInfo').textContent=ok?(ph==='trading'?('实时价更新于 '+now+'（新浪延迟行情，每5秒刷新）· 选股/回测每交易日9:00更新'):ph==='lunch'?('午间休市·上午收盘价，更新于 '+now+'（新浪延迟行情）· 13:00开盘后每5秒刷新 · 选股/回测每交易日9:00更新'):('休市·最新价更新于 '+now+'（新浪延迟行情）· 选股/回测每交易日9:00更新')):('实时价拉取失败，显示'+D.trade_date+'收盘价 · 选股/回测每交易日9:00更新');
+if(manual)toast(ok?'数据已刷新（'+now+'）':'刷新失败：行情源暂不可用，仍显示收盘数据');
 sc.remove()};
-sc.onerror=function(){$('liveInfo').textContent=tradingNow()?('实时价拉取失败，显示'+D.trade_date+'收盘价'):('休市 · 显示'+D.trade_date+'收盘价 · 每交易日9:00更新选股/回测');if(manual)toast(tradingNow()?'刷新失败：网络或行情源异常':'当前休市，显示'+D.trade_date+'收盘价');sc.remove()};
+sc.onerror=function(){$('liveInfo').textContent='实时价拉取失败，显示'+D.trade_date+'收盘价 · 选股/回测每交易日9:00更新';if(manual)toast('刷新失败：网络或行情源异常');sc.remove()};
 document.body.appendChild(sc)}
 function watchList(){try{return JSON.parse(localStorage.getItem('nn-watch')||'[]')}catch(e){return[]}}
 function renderWatch(){var w=watchList(),box=$('watchBox');if(!box)return;
@@ -451,8 +464,7 @@ function addWatch(){var c=$('watchIn').value.trim();if(!/^\d{6}$/.test(c)){toast
 var w=watchList();if(w.indexOf(c)<0)w.push(c);localStorage.setItem('nn-watch',JSON.stringify(w));$('watchIn').value='';renderWatch();toast('已添加自选 '+c)}
 function delWatch(c){localStorage.setItem('nn-watch',JSON.stringify(watchList().filter(function(x){return x!==c})));renderWatch()}
 build();
-$('mktState').textContent=tradingNow()?'盘中交易':'休市（周末/非交易时段）';
-if(!tradingNow())$('liveInfo').textContent='休市 · 显示'+D.trade_date+'收盘价 · 每交易日9:00更新选股/回测';
-refreshLive(false);setInterval(function(){if(MODE==='real'&&tradingNow())refreshLive(false)},30000);
+refreshLive(false);setInterval(function(){if(MODE!=='real')return;var ph=marketPhase();
+if(ph==='trading')refreshLive(false);else if(ph==='lunch'&&Date.now()-lastLiveAt>55000)refreshLive(false)},5000);
 window.addEventListener('resize',function(){Object.values(charts).forEach(function(c){try{c.resize()}catch(e){}})});
 </script></body></html>
